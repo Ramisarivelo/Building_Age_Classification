@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hack4dev-building-age"
+version = "1.0.0"
+description = "Classification temporelle de pixels urbains Landsat à Madrid et Amsterdam"
+requires-python = ">=3.12"
+dependencies = [
+ "numpy==2.5.3", "pandas==2.3.3", "scipy==1.18.1", "pyarrow==25.0.1",
+ "lightgbm==4.7.0", "scikit-learn==1.9.1", "matplotlib==3.11.2"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8","ruff>=0.9","nbclient","nbformat","ipykernel"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 98
+include = ["*.py"]
+extend-exclude = ["archive", "data", "outputs"]
